@@ -6,27 +6,27 @@ import { addToPastes, updateToPastes } from '../redux/pasteSlice';
 const Home = () => {
   const [tittle, settittle] = useState('');
   const [value, setValue] = useState('');
-  const [SearchParams, setSearchParams] = useSearchParams();
-  const pasteId = SearchParams.get('pasteId');
+  const [searchParams, setSearchParams] = useSearchParams(); // ✅ lowercase
+  const pasteId = searchParams.get('pasteId');
   const dispatch = useDispatch();
   const allPastes = useSelector((state) => state.paste.pastes);
 
   useEffect(() => {
     if (pasteId) {
-      const paste = allPastes.find((p) => p._id == pasteId);
+      const paste = allPastes.find((p) => p._id === pasteId); // ✅ strict equality
       if (paste) {
         settittle(paste.tittle);
         setValue(paste.content);
       }
     }
-  }, [pasteId]);
+  }, [pasteId, allPastes]);
 
   function createPaste() {
     const paste = {
-      tittle: tittle,
+      tittle,
       content: value,
       _id: pasteId || Date.now().toString(36),
-      createAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(), // ✅ spelling
     };
 
     if (pasteId) {
@@ -41,8 +41,7 @@ const Home = () => {
   }
 
   return (
-   <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="w-full max-w-3xl bg-white shadow-lg rounded-xl p-6 space-y-6">
         <div className="flex flex-col md:flex-row items-center gap-4">
           <input
